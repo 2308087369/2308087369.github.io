@@ -9,7 +9,7 @@ author_profile: true
 
 Here are some of my featured open-source projects on GitHub. I focus on Energy AI, Time Series Forecasting, and Agent-based Systems.
 
-## 🌟 Featured Projects
+## Featured Projects
 
 ### 1. [Virtual-power-plants](https://github.com/2308087369/Virtual-power-plants)
 **虚拟电厂优化调度方案验证（内置求解器）**
@@ -19,14 +19,14 @@ Here are some of my featured open-source projects on GitHub. I focus on Energy A
     *   **Scenario Simulation**: Supports various market participation forms and objective functions.
     *   **Constraints Modeling**: Detailed modeling of operational constraints.
 *   **Tech Stack**: C++
-*   **Stats**: ⭐ 16 | 🍴 5
+*   **GitHub** · 16 stars · 5 forks
 
 ### 2. [mHC-iTransformer](https://github.com/2308087369/mHC-iTransformer)
 **New Time Series SOTA based on DeepSeek's mHC Architecture**
 *   **Description**: Based on the **mHC (Multi-Head Convolution)** architecture proposed by DeepSeek, this project enhances the existing **iTransformer** model.
 *   **Innovation**: Replaces and updates the residual links of the original iTransformer to achieve state-of-the-art (SOTA) performance in time series forecasting tasks.
 *   **Tech Stack**: Python
-*   **Stats**: ⭐ 16 | 🍴 1
+*   **GitHub** · 16 stars · 1 fork
 
 ### 3. [energy-system-agent](https://github.com/2308087369/energy-system-agent)
 **Natural Language Interaction for Energy System Modeling**
