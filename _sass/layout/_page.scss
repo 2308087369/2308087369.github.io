@@ -107,6 +107,30 @@
   }
 }
 
+.product-title {
+  scroll-margin-top: $masthead-height;
+}
+
+.product-gallery {
+  display: grid;
+  gap: 1em;
+
+  @include breakpoint($small) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  figure {
+    display: block;
+    margin: 0;
+    min-width: 0;
+  }
+
+  img {
+    margin-bottom: 0.4em;
+    border: 1px solid var(--global-border-color);
+  }
+}
+
 .page__hero {
   position: relative;
   margin-bottom: 2em;

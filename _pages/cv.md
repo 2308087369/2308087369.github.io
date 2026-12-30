@@ -9,6 +9,8 @@ redirect_from:
 
 {% include base_path %}
 
+[Download résumé in Chinese (PDF)]({{ '/files/简历-陈波-2026.pdf' | relative_url }})
+
 ## 🎓 Education (教育背景)
 
 *   **National University of Singapore (NUS)**
@@ -23,20 +25,25 @@ redirect_from:
 
 ## 💼 Work Experience (工作经历)
 
-*   **Machine Learning Engineer** | **GCL Group (协鑫集团)**
+*   **Machine Learning Engineer** · **GCL Group (协鑫集团)**
     *   2025 - Present
     *   **Responsibilities**:
         *   **Energy Optimization**: Designed and implemented optimization scheduling strategies for Virtual Power Plants (VPP) and source-grid-load-storage systems.
         *   **Time Series Prediction**: Developed high-precision models for power load forecasting and renewable energy (PV/Wind) generation prediction.
         *   **AI Applications**: Led the development of "ChatData" (LLM-based data analysis platform) and smart meeting assistants.
-    *   **Representative Project: Fujian Virtual Power Plant Platform**
-        *   Served as **Product Manager and Algorithm Lead**, owning product planning, requirement decomposition, architecture design, development coordination, acceptance, and production deployment from zero to one.
+    *   **Xinzhiyi Electricity Trading Platform (鑫智弈)** · Product Manager
+        *   Mapped how traders analyze markets, submit bids and review trades. Designed interface prototypes for each step.
+        *   Built the forecasting, trading, post-trade review and energy network topology pages. [View platform screenshots]({{ '/' | relative_url }}#xinzhiyi)
+    *   **Guangyuan Virtual Power Plant** · Algorithm Lead
+        *   Led the development of forecasting, dispatch control and bidding algorithms for flexible resources, including **more than 20 EV charging stations** in Guangyuan. The bidding algorithms determine both volumes and prices.
+    *   **Fujian Virtual Power Plant Platform** · Product Manager and Algorithm Lead
+        *   Led product planning, requirements analysis, architecture design, development coordination, acceptance testing and production deployment.
         *   Integrated the power trading center open platform and the load-management-center IoT management platform, establishing end-to-end resource access, data processing, monitoring, and visualization workflows.
         *   Delivered a real-world VPP solution supporting demand response and spot-market trading for aggregated resources.
         *   Led algorithm selection, feature/model optimization, API packaging, and deployment for day-ahead/real-time dual-market price forecasting, wind/PV generation forecasting, and aggregated customer load forecasting.
         *   Adapted and deployed forecasting services on 信创 servers for stable production operation.
 
-*   **Algorithm Engineer** | **Trina Solar International Research Center (Singapore)**
+*   **Algorithm Engineer** · **Trina Solar International Research Center (Singapore)**
     *   2024 - 2025
     *   **Responsibilities**:
         *   **Insight & Analysis**: Conducted industry trend analysis and defined model development directions based on customer requirements.
@@ -44,9 +51,14 @@ redirect_from:
         *   **Optimization**: Evaluated performance of various solvers (Cplex, Gurobi, SCIP, GLPK) using Python/Julia.
         *   **Modeling**: Developed optimization models using **Pyomo** to provide decision support for energy storage system scheduling.
 
+## 🏆 Awards (竞赛获奖)
+
+*   **Second Prize (Team)** · Team Captain · Shanghai “Shuqing Cup” (数擎杯) for Data Development, Utilization and Security Governance, co-organized by Shanghai Data Group.
+*   **Third Prize (Provincial)** · Team Captain · “Data Elements ×” Competition, Sichuan Division (“数据要素×”大赛四川分赛).
+
 ## 🔬 Research Experience (科研经历)
 
-*   **Research Assistant** | **SJTU Smart Energy Innovation Institute (Liu Zuming Group)**
+*   **Research Assistant** · **SJTU Smart Energy Innovation Institute (Liu Zuming Group)**
     *   2021 - 2024
     *   **Focus**: Photovoltaic power time series prediction using deep learning and spatiotemporal analysis.
     *   **Achievements**: Published research in *Energy and AI* and multiple international conferences.

@@ -6,11 +6,26 @@ author_profile: true
 redirect_from: 
   - /about/
   - /about.html
+xinzhiyi_screens:
+  - file: overview.png
+    caption: 全域态势 · 系统负荷与新能源出力
+    alt: 全国气象预警地图及四川电网负荷、风电和光伏出力曲线
+  - file: price-forecast.png
+    caption: 预测中心 · 电价预测与实测对比
+    alt: 四川实时出清电价、预测中位数和分位区间
+  - file: trading.png
+    caption: 市场交易 · 分时敞口与市场价格
+    alt: 月内滚动交易的分时敞口、成交均价与价格预测区间
+  - file: energy-topology.png
+    caption: 能源空间拓扑 · 电网与输电通道
+    alt: 四川主网的跨区输电通道、500 千伏骨干网与气象预警图层
 ---
 
 👋 你好！我是 **陈波 (Bo Chen)**。
 
-目前，我担任 **协鑫集团 (GCL Group)** 子公司的 **机器学习工程师**，同时承担能源数字化产品的产品规划与算法落地工作。我的主要方向是 **AI + 能源**：围绕虚拟电厂、电力市场、源网荷储协同和时间序列预测，推动算法从模型研发走向真实业务部署，并探索大模型在能源垂类场景中的应用。
+我在 **协鑫集团 (GCL Group)** 子公司担任 **机器学习工程师**，专注于电力市场预测和虚拟电厂调度。目前担任[「鑫智弈」电力交易平台](#xinzhiyi)的产品经理和[广元市虚拟电厂](#guangyuan-vpp)的算法负责人。
+
+[下载中文简历（PDF）]({{ '/files/简历-陈波-2026.pdf' | relative_url }}) · [English CV]({{ '/cv/' | relative_url }})
 
 ## 💼 工作经历 (Work Experience)
 
@@ -29,18 +44,6 @@ redirect_from:
     *   **智能会议助手**：开发会议语音识别与纪要生成工具，提升团队协作效率。
     *   **数据分析工具**：构建自动化数据分析流水线，挖掘能源数据的深层价值。
 
-## 🚀 代表项目 (Selected Project)
-
-### 福建省某虚拟电厂平台 | 产品经理 & 算法负责人
-
-*   **从零到一交付**：负责平台的产品规划、需求拆解、架构设计、开发协同、测试验收与生产部署，推动虚拟电厂平台从概念走向真实业务运行。
-*   **平台对接与数据闭环**：完成交易中心开放平台、负管中心物联管理平台的系统对接，打通资源接入、数据处理、状态监测与可视化展示链路。
-*   **业务场景落地**：实现真实可用的虚拟电厂需求响应与现货交易能力，支撑聚合资源参与电力市场业务。
-*   **时序预测体系**：负责电力市场日前/实时双市场价格预测、风电与光伏等新能源预测、代理用户负荷预测等任务的算法选型、特征与模型优化、接口封装及工程化部署。
-*   **国产化部署**：完成算法服务在信创服务器上的适配、封装与部署，保障模型能力在真实生产环境中的稳定运行。
-
-**关键词**：虚拟电厂（VPP）｜需求响应｜现货交易｜电力市场预测｜风电/光伏预测｜负荷预测｜信创部署
-
 ### 2024 - 2025 | 算法工程师 | 新加坡天合光能国际研究中心
 
 在此期间，我主要负责能源数据的处理与优化算法的评估工作：
@@ -53,14 +56,52 @@ redirect_from:
     *   评估多种优化求解器 (Cplex, Gurobi, SCIP, GLPK) 在 Python/Julia 环境下的性能表现。
     *   基于 **Pyomo** 框架搭建优化求解模型，为储能系统调度提供科学的决策支持。
 
-> 📄 **详细简历**：欢迎查阅我的 [📄 个人简历 (PDF)](/files/简历-陈波-2026.pdf)。
+## 🚀 代表产品与项目 (Selected Products & Projects)
+
+### 鑫智弈-电力交易平台 | 产品经理
+{: #xinzhiyi .product-title}
+
+*   梳理行情研判、交易申报和成交复盘的业务流程，设计交互并输出**产品原型**。
+*   开发**预测中心、市场交易、复盘中心和能源空间拓扑**等业务页面，方便交易员对比电价预测区间与实际出清价、查看分时敞口和输电通道分布。
+
+<div class="product-gallery">
+  {% for screen in page.xinzhiyi_screens %}
+  {% assign src = '/images/products/xinzhiyi/' | append: screen.file | relative_url %}
+  <figure>
+    <a href="{{ src }}" aria-label="查看原图：{{ screen.caption }}">
+      <img src="{{ src }}" alt="{{ screen.alt }}" width="2550" height="1233" loading="lazy">
+    </a>
+    <figcaption>{{ screen.caption }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+
+### 广元市虚拟电厂 | 算法负责人
+{: #guangyuan-vpp .product-title}
+
+牵头开发**预测、调度控制和报量报价**三类算法，覆盖广元市 **20 多座充电站**及其他柔性资源，支持虚拟电厂制定调度计划、确定申报电量和报价。
+
+### 福建省某虚拟电厂平台 | 产品经理 & 算法负责人
+
+*   **从零到一交付**：负责平台的产品规划、需求拆解、架构设计、开发协同、测试验收与生产部署，推动虚拟电厂平台从概念走向真实业务运行。
+*   **平台对接与数据闭环**：完成交易中心开放平台、负管中心物联管理平台的系统对接，打通资源接入、数据处理、状态监测与可视化展示链路。
+*   **业务场景落地**：实现真实可用的虚拟电厂需求响应与现货交易能力，支撑聚合资源参与电力市场业务。
+*   **时序预测体系**：负责电力市场日前/实时双市场价格预测、风电与光伏等新能源预测、代理用户负荷预测等任务的算法选型、特征与模型优化、接口封装及工程化部署。
+*   **国产化部署**：完成算法服务在信创服务器上的适配、封装与部署，保障模型能力在真实生产环境中的稳定运行。
+
+**关键词**：虚拟电厂（VPP）｜需求响应｜现货交易｜电力市场预测｜风电/光伏预测｜负荷预测｜信创部署
+
+## 🏆 竞赛获奖 (Awards)
+
+*   **团体二等奖**（队长）｜“数擎杯”上海数据开发利用与安全治理职工职业技能竞赛（上海数据集团联合承办）
+*   **省级三等奖**（队长）｜“数据要素×”大赛四川分赛
 
 ## 🎓 教育背景 (Education)
 
-*   **2023 - 2024** | **新加坡国立大学 (National University of Singapore)**
-    *   硕士 (Master of Science) | 能源系统 (Energy Systems) | 可再生能源、能源系统 (Renewable Energy, Energy Systems)
-*   **2018 - 2022** | **上海交通大学 (Shanghai Jiao Tong University)**
-    *   学士 (Bachelor of Engineering) | 生物医学工程 (Biomedical Engineering) | 2021 年转入 **智慧能源创新学院 (College of Smart Energy)** 
+*   **2023 - 2024** · **新加坡国立大学 (National University of Singapore)**
+    *   硕士 (Master of Science) · 能源系统 (Energy Systems) · 可再生能源、能源系统 (Renewable Energy, Energy Systems)
+*   **2018 - 2022** · **上海交通大学 (Shanghai Jiao Tong University)**
+    *   学士 (Bachelor of Engineering) · 生物医学工程 (Biomedical Engineering) · 2021 年转入 **智慧能源创新学院 (College of Smart Energy)**
 
 ## 🔬 科研经历 (Research Experience)
 

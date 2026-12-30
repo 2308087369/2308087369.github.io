@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generate a clean 2-page Chinese resume PDF for Bo Chen."""
 
+from pathlib import Path
+
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib import colors
@@ -8,7 +10,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_LEFT, TA_RIGHT, TA_JUSTIFY
 from reportlab.platypus import (
     BaseDocTemplate, Frame, PageTemplate, Paragraph, Spacer,
-    Table, TableStyle, KeepTogether, HRFlowable,
+    Table, TableStyle, KeepTogether, HRFlowable, PageBreak,
 )
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -52,9 +54,10 @@ st_name = S("name", fontName=FONT_BOLD, fontSize=22, leading=28, textColor=NAVY)
 st_name_en = S("name_en", fontName=FONT_LIGHT, fontSize=13, leading=18, textColor=MUTED)
 st_title = S("title", fontName=FONT_BOLD, fontSize=10.5, leading=15, textColor=ACCENT)
 st_contact = S("contact", fontName=FONT_REG, fontSize=8.5, leading=13, textColor=MUTED)
+st_location = S("location", fontSize=8.5, leading=13, textColor=MUTED, alignment=TA_RIGHT)
 st_section = S("section", fontName=FONT_BOLD, fontSize=11.5, leading=16, textColor=NAVY, spaceBefore=7, spaceAfter=3)
 st_job_head = S("job_head", fontName=FONT_BOLD, fontSize=10, leading=14, textColor=TEXT)
-st_job_meta = S("job_meta", fontName=FONT_REG, fontSize=8.5, leading=12, textColor=MUTED)
+st_job_meta = S("job_meta", fontName=FONT_REG, fontSize=8.5, leading=12, textColor=MUTED, alignment=TA_RIGHT)
 st_body = S("body", fontSize=9, leading=13.2, textColor=TEXT, alignment=TA_LEFT, wordWrap="CJK")
 st_bullet = S("bullet", fontSize=9, leading=13.0, textColor=TEXT, leftIndent=10, firstLineIndent=-8, spaceAfter=1.5, wordWrap="CJK", splitLongWords=0)
 st_pub = S("pub", fontSize=8.2, leading=11.5, textColor=TEXT, leftIndent=10, firstLineIndent=-10, spaceAfter=2, wordWrap="CJK", splitLongWords=0)
@@ -77,8 +80,7 @@ def section(title, *follow):
 def job_header(role, org, date, location=""):
     left = Paragraph(f"{role}<font color='#4a5568'>　|　</font>{org}", st_job_head)
     right = Paragraph(date if not location else f"{date}<br/>{location}", st_job_meta)
-    right.alignment = TA_RIGHT
-    t = Table([[left, right]], colWidths=[115 * mm, 55 * mm])
+    t = Table([[left, right]], colWidths=[PAGE_W - LEFT - RIGHT - 35 * mm, 35 * mm])
     t.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 0),
@@ -130,7 +132,7 @@ def build(path):
     name_row = Table(
         [[
             Paragraph("陈波　Bo Chen", st_name),
-            Paragraph("成都 · 四川", st_contact),
+            Paragraph("成都 · 四川", st_location),
         ]],
         colWidths=[content_w * 0.7, content_w * 0.3],
     )
@@ -168,10 +170,8 @@ def build(path):
     # ===== summary =====
     story += section("个人概要")
     story.append(Paragraph(
-        "专注 <b>AI + 能源</b> 方向，具备能源系统建模、时间序列预测、数学优化与大模型应用的完整工程经验。"
-        "能独立覆盖从需求分析、算法研发、模型封装到生产部署的全链路，推动虚拟电厂、电力市场与源网荷储能力真实可用、可运营。"
-        "曾作为产品经理与算法负责人从零到一交付省级虚拟电厂平台，在新加坡天合光能完成海外能源数据与储能调度优化工作，"
-        "并在上海交通大学从事光伏功率预测研究，成果发表于 <i>Energy and AI</i> 等期刊与国际会议。",
+        "专注<b>电力市场预测与虚拟电厂调度</b>，负责电力交易产品设计、业务页面开发及算法研发与部署。"
+        "曾从零到一交付省级虚拟电厂平台，在新加坡天合光能从事储能调度优化，在上海交通大学研究光伏功率预测。",
         st_body,
     ))
 
@@ -186,12 +186,26 @@ def build(path):
         "<b>AI 应用落地</b>：主导 ChatData 大模型数据交互平台、智能会议助手与自动化分析流水线，推动 AI 能力服务业务决策。",
     ])
     story.append(Spacer(1, 1.2 * mm))
-    story.append(Paragraph("代表项目：福建省某虚拟电厂平台　|　产品经理 & 算法负责人", st_sub))
+    story.append(Paragraph(
+        "鑫智弈-电力交易平台　|　产品经理　·　"
+        "<link href='https://2308087369.github.io/#xinzhiyi'><u>查看产品截图</u></link>", st_sub,
+    ))
+    story += bullets([
+        "梳理行情研判、交易申报和成交复盘等业务流程，设计页面交互并输出<b>产品原型</b>。",
+        "开发<b>预测中心、市场交易、复盘中心和能源空间拓扑</b>等页面，支持电价预测对比与分时敞口分析。",
+    ])
+    story.append(Spacer(1, 1.2 * mm))
+    story.append(Paragraph("广元市虚拟电厂　|　算法负责人", st_sub))
+    story += bullets([
+        "牵头开发<b>预测、调度控制和报量报价</b>三类算法，覆盖广元市 <b>20 多座充电站</b>及其他柔性资源。",
+    ])
+    story.append(Spacer(1, 1.2 * mm))
+    story.append(Paragraph("福建省某虚拟电厂平台　|　产品经理 & 算法负责人", st_sub))
     story += bullets([
         "<b>从零到一交付</b>：负责产品规划、需求拆解、架构设计、开发协同、测试验收与生产部署，推动平台从概念走向真实业务运行。",
-        "<b>平台对接与数据闭环</b>：完成交易中心开放平台、负管中心物联管理平台对接，打通资源接入、数据处理、状态监测与可视化链路。",
+        "对接交易中心开放平台和负管中心物联管理平台，实现资源接入、数据处理、状态监测与可视化。",
         "<b>业务场景落地</b>：实现虚拟电厂需求响应与现货交易能力，支撑聚合资源参与电力市场业务。",
-        "<b>时序预测体系</b>：负责日前/实时双市场价格、风电光伏、代理用户负荷预测的算法选型、特征与模型优化、接口封装及工程化部署。",
+        "负责<b>日前及实时电价、风光出力、代理用户负荷预测</b>的算法选型、特征与模型优化、接口封装及部署。",
         "<b>国产化部署</b>：完成算法服务在信创服务器上的适配、封装与部署，保障模型在生产环境稳定运行。",
     ])
 
@@ -203,6 +217,12 @@ def build(path):
         "<b>数据工程</b>：负责澳洲区域光伏、风电、负荷与电价数据采集处理；搭建云服务器完成数据传输；构建 Windows\u00a0/\u00a0Linux 跨平台数据流水线。",
         "<b>优化建模</b>：评估 Cplex / Gurobi / SCIP / GLPK 等求解器在 Python / Julia 环境下的性能；基于 <b>Pyomo</b> 搭建储能调度优化模型，提供科学决策支持。",
     ])
+
+    # ===== awards =====
+    story += section("竞赛获奖", *bullets([
+        "<b>团体二等奖</b>（队长）　|　“数擎杯”上海数据开发利用与安全治理职工职业技能竞赛（上海数据集团联合承办）",
+        "<b>省级三等奖</b>（队长）　|　“数据要素×”大赛四川分赛",
+    ]))
 
     # ===== education =====
     story += section("教育背景")
@@ -236,11 +256,12 @@ def build(path):
     story.append(edu_t)
 
     # ===== research =====
+    story.append(PageBreak())
     story += section("科研经历")
     story.append(job_header("研究助理", "上海交通大学智慧能源创新学院（刘祖明课题组）", "2021 – 2024"))
     story.append(Spacer(1, 0.8 * mm))
     story += bullets([
-        "聚焦光伏发电功率时间序列预测，提出时空关系融合网络（Spatiotemporal Relation Fused Network），显著提升预测精度。",
+        "提出时空关系融合网络（Spatiotemporal Relation Fused Network），提升光伏发电功率预测精度。",
         "学位论文：<i>A novel spatiotemporal relation fused network for solar photovoltaic power forecasting</i>。",
         "成果发表于 <i>Energy and AI</i>，并在 EPEE、IET 等国际会议作口头报告 / 发表会议论文。",
     ])
@@ -300,9 +321,9 @@ def build(path):
     # ===== highlights =====
     story += section("职业亮点")
     story += bullets([
-        "<b>产研一体</b>：既有省级虚拟电厂从零到一的产品与算法负责经验，也有海外研究中心的能源优化建模经历，能同时对齐业务目标与技术方案。",
-        "<b>全链路交付</b>：覆盖数据接入、算法研发、接口封装、信创部署与生产运维，具备把模型真正做成线上服务的工程能力。",
-        "<b>成果沉淀</b>：公开发明专利 4 项、在审发明专利 3 项（第一发明人），发表 SCI / 国际会议论文多篇，形成“预测—优化—调度”技术闭环。",
+        "兼任电力交易平台产品经理与虚拟电厂算法负责人，具备从业务梳理、原型设计到页面开发的经验。",
+        "负责能源算法服务的数据接入、模型研发、接口封装、信创环境部署与生产运维。",
+        "公开发明专利 <b>4 项</b>，以第一发明人身份申请的 <b>3 项</b>专利进入实质审查阶段，发表多篇期刊及会议论文。",
     ])
 
     # ===== extras =====
@@ -325,4 +346,4 @@ def build(path):
 
 
 if __name__ == "__main__":
-    build(r"D:\py_work\bochen1024.github.io\files\简历-陈波-2026.pdf")
+    build(str(Path(__file__).resolve().parents[1] / "files" / "简历-陈波-2026.pdf"))
